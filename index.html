@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#078b4c">
+<title>فروشگاه محصولات کنجدی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--green:#078b4c;--deep:#075b36;--ink:#164d35;--pale:#f5fbf4;--mint:#edf6ed;--line:#e7eee6;--gold:#b7a65a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:#333;font-family:IRANSans,Vazirmatn,Tahoma,sans-serif;font-size:14px;line-height:1.9}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.container{width:min(1180px,94%);margin:auto}
+.topbar{background:linear-gradient(100deg,#10a75d,#006b3c);color:#fff;box-shadow:0 3px 14px #064d3020;position:sticky;top:0;z-index:10}
+.nav{height:74px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:8px;min-width:190px;font-weight:800;font-size:18px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 2px 8px #003d2425}
+.brand small{display:block;font-size:10px;font-weight:400;line-height:1.2;color:#e4f7e9}
+.links{display:flex;align-items:center;gap:22px;flex:1;font-size:13px}.links a{opacity:.94}.links a:hover{opacity:1;text-decoration:underline}
+.actions{display:flex;gap:8px}.iconbtn{border:1px solid #ffffff55;background:#ffffff16;color:white;border-radius:10px;width:37px;height:37px}
+.menu-toggle{display:none}
+.hero{padding:42px 0 32px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 55%,#e6f0dc 0,transparent 35%),linear-gradient(90deg,#f7fbf4,#f2f9ef)}
+.hero:before,.promo:before{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;background-image:repeating-linear-gradient(135deg,transparent 0 28px,#d8e7d6 29px 30px,transparent 31px 56px)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:30px;position:relative}
+.hero-art{min-height:260px;display:grid;place-items:center;position:relative}
+.hero-art img{width:min(100%,440px);height:260px;object-fit:contain;filter:drop-shadow(0 15px 15px #8a9d6a35)}
+.eyebrow{color:#64836b;font-size:13px;margin:0 0 5px}.hero h1{font-size:clamp(25px,3vw,38px);line-height:1.5;color:#075b36;margin:0 0 10px;font-weight:800}.hero p{color:#718078;max-width:640px;margin:0 0 20px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:9px 18px;background:var(--green);color:white;font-size:13px}.btn.light{background:#e8f3e8;color:var(--deep);margin-right:8px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;padding:22px 0 12px}
+.cat{background:#fff;border:1px solid #edf1eb;border-radius:14px;text-align:center;padding:13px 8px;box-shadow:0 5px 18px #204a2710;transition:.2s}.cat:hover{transform:translateY(-3px)}
+.cat-pic{width:68px;height:68px;border:3px solid #d6e8d5;outline:2px solid #b35a67;outline-offset:3px;border-radius:50%;margin:0 auto 9px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#edf5e9);font-size:30px}
+.cat strong{display:block;color:#365b42;font-size:12px}.cat small{color:#9aa59a;font-size:10px}
+.section{padding:32px 0 18px}.section-title{text-align:center;color:#12643d;font-size:22px;font-weight:800;margin:0 0 22px;display:flex;align-items:center;justify-content:center;gap:12px}.section-title:before,.section-title:after{content:"";width:20px;height:20px;border:1px solid #a9c5ad;border-radius:2px 12px 2px 12px;transform:rotate(-25deg);opacity:.8}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:#fff;border:1px solid #edf0e9;border-radius:13px;padding:12px;position:relative;box-shadow:0 5px 18px #1e46250b;min-width:0}
+.product-img{height:150px;border-radius:9px;background:linear-gradient(145deg,#fafbf8,#eef4e9);display:grid;place-items:center;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:contain}
+.product h3{font-size:12px;font-weight:500;color:#3e4c42;margin:9px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}.price{color:#147443;font-weight:800;font-size:12px}.price small{font-weight:400;color:#888}.buy{background:#f1f5ef;color:#627567;border:0;border-radius:20px;padding:4px 10px;font-size:10px}
+.discount{position:absolute;top:18px;right:18px;background:#668b29;color:white;border-radius:4px;padding:1px 6px;font-size:10px}
+.promo{margin:35px auto 10px;position:relative;overflow:hidden;background:linear-gradient(110deg,#064d30,#087747);color:#fff;border-radius:18px;padding:26px 30px;display:grid;grid-template-columns:1fr 170px;align-items:center;gap:15px}
+.promo:before{opacity:.12;background-image:repeating-linear-gradient(45deg,transparent 0 30px,#b6d6ba 31px 32px,transparent 33px 62px)}
+.promo h2{margin:0 0 7px;font-size:22px;position:relative}.promo p{font-size:12px;color:#d4e8d8;margin:0 0 13px;position:relative}.promo .btn{background:#dff0df;color:#075b36;position:relative}
+.promo-art{height:140px;background:#fff;border-radius:16px;display:grid;place-items:center;color:#d0a52e;font-size:72px}
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.article{background:white;border-radius:13px;padding:10px;box-shadow:0 4px 16px #173f210d}.article img{width:100%;height:155px;object-fit:cover;border-radius:8px}.article h3{font-size:13px;color:#344b3b;margin:8px 0 4px}.article p{font-size:11px;color:#859087;margin:0 0 8px}.read{font-size:11px;color:#668a38}
+.why{background:#edf5ed;border-radius:16px;padding:20px 24px;margin:30px 0;display:grid;grid-template-columns:1fr 2fr;gap:22px;align-items:center}.why h2{color:#12643d;margin:0 0 7px;font-size:20px}.why p{font-size:12px;color:#758078;margin:0}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature{font-size:12px;color:#536c5a;background:#fff;border-radius:9px;padding:8px 10px}
+footer{margin-top:42px;background:#07894b;color:#e9f6ec;position:relative;overflow:hidden;padding:28px 0 12px}
+.footerbox{background:#eaf4ec;color:#4f6255;border-radius:14px;padding:20px;display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:20px}
+.footerbrand{background:#fff;border-radius:12px;padding:14px;color:#2d543b}.footerbrand b{font-size:19px;color:#075b36}.footerbox h4{margin:0 0 9px;color:#145b39;font-size:13px}.footerbox p,.footerbox a{font-size:11px;color:#718077;display:block;margin:4px 0}
+.copyright{text-align:center;font-size:10px;color:#d9eee0;padding-top:14px}
+@media(max-width:850px){.nav{height:62px;gap:12px}.brand{min-width:0;flex:1}.links{gap:12px;font-size:11px}.hero-grid{gap:12px}.products{grid-template-columns:repeat(3,1fr)}.product-img{height:125px}.footerbox{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.container{width:94%}.nav{height:58px}.menu-toggle{display:block}.links{display:none;position:absolute;top:58px;right:3%;left:3%;background:#087747;padding:14px;border-radius:0 0 12px 12px;flex-direction:column;align-items:stretch;gap:10px}.links.open{display:flex}.brand{font-size:15px}.brand-mark{width:36px;height:36px}.actions .iconbtn:nth-child(2){display:none}
+.hero{padding:22px 0 14px}.hero-grid{grid-template-columns:1fr  .9fr;gap:8px}.hero-art{min-height:150px}.hero-art img{height:155px}.hero h1{font-size:21px}.hero p{font-size:10px;line-height:1.9;margin-bottom:10px}.eyebrow{font-size:10px}.btn{padding:6px 11px;font-size:10px}.cats{grid-template-columns:repeat(5,minmax(100px,1fr));overflow-x:auto;padding:16px 2px}.cat{padding:9px 5px}.cat-pic{width:52px;height:52px;font-size:23px}.cat strong{font-size:10px}.section{padding:23px 0 10px}.section-title{font-size:17px;margin-bottom:14px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:8px;border-radius:10px}.product-img{height:115px}.product h3{font-size:10px}.price{font-size:10px}.buy{font-size:9px;padding:3px 7px}.discount{top:12px;right:12px}
+.promo{grid-template-columns:1fr 82px;padding:17px 14px;margin-top:22px;border-radius:13px}.promo h2{font-size:16px}.promo p{font-size:10px}.promo-art{height:85px;font-size:42px}.articles{grid-template-columns:repeat(2,1fr);gap:9px}.article:last-child{display:none}.article img{height:105px}.article h3{font-size:11px}.article p{font-size:10px}.why{grid-template-columns:1fr;padding:15px;margin:20px 0}.why h2{font-size:17px}.features{gap:7px}.feature{font-size:10px;padding:7px}.footerbox{grid-template-columns:repeat(2,1fr);gap:12px;padding:13px}.footerbrand{grid-column:1/-1}.footerbox h4{font-size:12px}.footerbox p,.footerbox a{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+<button class="iconbtn menu-toggle" aria-label="باز کردن منو" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+<a class="brand" href="#"><span class="brand-mark">م</span><span>فروشگاه مبارک<small>محصولات طبیعی و کنجدی</small></span></a>
+<nav class="links"><a href="#">صفحه اصلی</a><a href="#categories">دسته‌بندی محصولات</a><a href="#products">فروشگاه</a><a href="#about">درباره ما</a><a href="#articles">وبلاگ</a><a href="#contact">تماس با ما</a></nav>
+<div class="actions"><button class="iconbtn" aria-label="جستجو">⌕</button><button class="iconbtn" aria-label="سبد خرید">🛒</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="container hero-grid">
+<div class="hero-art"><img alt="محصولات کنجدی و روغن" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=85"></div>
+<div><p class="eyebrow">روغن سالم و محصولات اصیل ایرانی</p><h1>فروشگاه محصولات کنجدی یزد</h1><p>فروشگاه مبارک با سال‌ها تجربه در تهیه و عرضه محصولات کنجدی، تلاش می‌کند بهترین کیفیت و طعم اصیل فرآورده‌های کنجدی را به خانه شما بیاورد.</p><a class="btn" href="#products">مشاهده فروشگاه</a><a class="btn light" href="#about">درباره فروشگاه</a></div>
+</div></section>
+<section class="container" id="categories"><div class="cats">
+<a class="cat" href="#products"><div class="cat-pic">🫙</div><strong>ارده کنجد</strong><small>۸ محصول</small></a>
+<a class="cat" href="#products"><div class="cat-pic">🥣</div><strong>حلواارده</strong><small>۷ محصول</small></a>
+<a class="cat" href="#products"><div class="cat-pic">🫒</div><strong>روغن ارده</strong><small>۸ محصول</small></a>
+<a class="cat" href="#products"><div class="cat-pic">🍯</div><strong>شیره سنتی</strong><small>۳ محصول</small></a>
+<a class="cat" href="#products"><div class="cat-pic">🌾</div><strong>عمده (کارتی و گالنی)</strong><small>۱۴ محصول</small></a>
+</div></section>
+<section class="section container" id="products"><h2 class="section-title">محصولات شگفت‌انگیز</h2><div class="products">
+<article class="product"><span class="discount">۱۴٪</span><div class="product-img"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80" alt="حلوا ارده"></div><h3>حلوا ارده ممتاز ۵۰۰ گرم</h3><div class="product-bottom"><span class="price">۲۹۵,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+<article class="product"><span class="discount">۳۱٪</span><div class="product-img"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=500&q=80" alt="ارده کنجد"></div><h3>کره بادام زمینی شکلاتی مبارک</h3><div class="product-bottom"><span class="price">۵۹۰,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+<article class="product"><div class="product-img"><img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=500&q=80" alt="کره کنجد"></div><h3>کره بادام زمینی مبارک ۲۰۰ گرم</h3><div class="product-bottom"><span class="price">۴۲۰,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+<article class="product"><div class="product-img"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=80" alt="روغن کنجد"></div><h3>روغن ارده کنجد طبیعی</h3><div class="product-bottom"><span class="price">۷۸۰,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+</div></section>
+<section class="container promo" id="about"><div><h2>درباره فروشگاه ما</h2><p>فروشگاه اینترنتی مبارک با انتخاب و عرضه محصولات کنجدی باکیفیت، تلاش می‌کند تجربه‌ای مطمئن از خرید محصولات طبیعی و سالم برای شما فراهم کند.</p><a class="btn" href="#contact">بیشتر درباره ما</a></div><div class="promo-art">🫒</div></section>
+<section class="section container"><h2 class="section-title">پرفروش‌ترین محصولات</h2><div class="products">
+<article class="product"><span class="discount">۱۴٪</span><div class="product-img"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=500&q=80" alt="ارده"></div><h3>ارده کنجد مبارک ۵۰۰ گرم</h3><div class="product-bottom"><span class="price">۳۷۵,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+<article class="product"><div class="product-img"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80" alt="حلوا ارده"></div><h3>کره بادام زمینی کنجدی</h3><div class="product-bottom"><span class="price">۵۴۰,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+<article class="product"><span class="discount">۱۴٪</span><div class="product-img"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=80" alt="روغن"></div><h3>روغن کنجد طبیعی ۹۰۰ گرم</h3><div class="product-bottom"><span class="price">۶۸۰,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+<article class="product"><div class="product-img"><img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=500&q=80" alt="محصول کنجدی"></div><h3>حلوا ارده سنتی ممتاز</h3><div class="product-bottom"><span class="price">۲۹۵,۰۰۰ <small>تومان</small></span><button class="buy">سبد خرید</button></div></article>
+</div></section>
+<section class="section container" id="articles"><h2 class="section-title">آخرین مقالات سایت</h2><div class="articles">
+<article class="article"><img src="https://images.unsplash.com/photo-1599599810694-b5ac4ddf6f7b?auto=format&fit=crop&w=700&q=80" alt="ارده کنجد"><h3>ارده کنجد را با چی بخوریم؟</h3><p>ارده یکی از خوراکی‌های خوش‌طعم و مقوی است که می‌توانید در وعده‌های مختلف استفاده کنید.</p><a class="read" href="#">مطالعه مقاله ←</a></article>
+<article class="article"><img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80" alt="دانه کنجد"><h3>چرا ارده تلخ می‌شود؟</h3><p>با شناخت علت‌های تلخی ارده، انتخاب بهتری برای خرید و نگهداری آن خواهید داشت.</p><a class="read" href="#">مطالعه مقاله ←</a></article>
+<article class="article"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=80" alt="کره کنجد"><h3>راهنمای خرید کره بادام زمینی</h3><p>نکته‌هایی کاربردی برای انتخاب محصول باکیفیت و مناسب سلیقه شما.</p><a class="read" href="#">مطالعه مقاله ←</a></article>
+</div></section>
+</main>
+<footer id="contact"><div class="container"><div class="footerbox">
+<div class="footerbrand"><b>فروشگاه مبارک</b><p>عرضه‌کننده محصولات کنجدی و طبیعی با تمرکز بر کیفیت، سلامت و طعم اصیل ایرانی.</p></div>
+<div><h4>دسترسی سریع</h4><a href="#">صفحه اصلی</a><a href="#products">فروشگاه</a><a href="#about">درباره ما</a><a href="#articles">وبلاگ</a></div>
+<div><h4>دسته‌بندی محصولات</h4><a href="#categories">محصولات کنجدی</a><a href="#categories">انواع روغن</a><a href="#categories">انواع ارده</a><a href="#categories">شیره‌های سنتی</a></div>
+<div><h4>اطلاعات تماس</h4><p>آدرس: یزد، ایران</p><p>تلفن: از طریق پشتیبانی فروشگاه</p><p>ایمیل: info@example.com</p></div>
+</div><div class="copyright">تمامی حقوق این وب‌سایت محفوظ است.</div></div></footer>
+</body></html>
